@@ -28,7 +28,7 @@ I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code pe
 
 ###Results
 
-_Test mode_ is name of compared version, mentioned in _Compared versions_ paragraph. Number is parenthesis is compression level. Each table cell contains data in following format: <elapsed time> / <compressed size> / <compression speed>.
+_Test mode_ is name of compared version, mentioned in _Compared versions_ paragraph. Number is parenthesis is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |

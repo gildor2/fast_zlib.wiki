@@ -1,6 +1,7 @@
 Test results
 ------------
 
+<a name="compared_versions"></a>
 ###Compared versions
 
 For comparison we used Win32 assembly-based optimized version ("Asm"), Win32 C-based version ("C"), Win32 DLL-based version ("DLL") and Win32 C-based version built from original sources ("Orig"). "DLL based version" utilized prebuilt zlib 1.2.3 obtained from [Winimage zlib page](http://www.winimage.com/zLibDll/). These DLL files were built from zlib with official Assembly patches.
@@ -28,7 +29,7 @@ I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code pe
 
 ###Results
 
-_Test mode_ is name of compared version, mentioned in _Compared versions_ paragraph. Number is parenthesis is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
+_Test mode_ is name of compared version, mentioned in [Compared versions](#compared_versions) paragraph. Number is parenthesis is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |

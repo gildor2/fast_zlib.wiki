@@ -29,7 +29,7 @@ For 32-bit target, optimized assembly version is ~5% faster than optimized C ver
 
 I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code performs 1-4% slower than Win32 version. Original zlib implementation performs 7-8% slower.
 
-###Results
+###Testing
 
 _Test mode_ is name of compared version, mentioned in [Compared versions](#compared_versions) paragraph. The following number is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 

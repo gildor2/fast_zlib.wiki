@@ -1,6 +1,8 @@
 Test results
 ------------
 
+For test results, [look here](#results).
+
 <a name="compared_versions"></a>
 ###Compared versions
 
@@ -29,26 +31,31 @@ I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code pe
 
 ###Results
 
-_Test mode_ is name of compared version, mentioned in [Compared versions](#compared_versions) paragraph. Number is parenthesis is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
+_Test mode_ is name of compared version, mentioned in [Compared versions](#compared_versions) paragraph. The following number is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 
 As you may see, Asm version is just a little bit faster than C version. Optimized version performs nearly 2.5-10 times faster than original C version. Thank slower compression, than more performance improvement achieved.
 
-###Results for Release 2
+Test application was designed to exclude file access times as much as possible. File reading times are fully excluded, however file writing times are still here. However we can expect that OS will buffer these times and perform write operations asynchronously. Test application source code could be [seen here](https://github.com/gildor2/fast_zlib/blob/master/Test/test.cpp).
+
+Current tests are for zlib version 1.2.11.
+
+<a name="results">
+###Test results for Release 2
 
 This release performs 15-35% faster than Release 1. Than slower compression, than more performance boost we'll get.
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |
-| Asm (9) | 10.3s / 51134383 b / 24.94 Mb/s | 12.3s / 54473779 b / 20.74 Mb/s | 18.7s / 114915875 b / 13.72 Mb/s |
-| C (9) | 11.0s / 51134383 b / 23.29 Mb/s | 12.6s / 54473779 b / 20.29 Mb/s | 19.1s / 114915875 b / 13.42 Mb/s |
-| Dll (9) | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
-| Orig (9) | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
+| Asm -9 | 10.3s / 51134383 b / 24.94 Mb/s | 12.3s / 54473779 b / 20.74 Mb/s | 18.7s / 114915875 b / 13.72 Mb/s |
+| C -9 | 11.0s / 51134383 b / 23.29 Mb/s | 12.6s / 54473779 b / 20.29 Mb/s | 19.1s / 114915875 b / 13.42 Mb/s |
+| Dll -9 | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
+| Orig -9 | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
 
-###Results for Release 1
+###Test results for Release 1
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |
-| Asm (9) | 11.8s / 51136013 b / 21.65 Mb/s | 15.4s / 54456154 b / 16.64 Mb/s | 25.4s / 114917505 b / 10.07 Mb/s |
-| C (9) | 12.3s / 51136013 b / 20.81 Mb/s | 16.1s / 54456154 b / 15.88 Mb/s | 26.6s / 114917505 b / 9.63 Mb/s |
-| Dll (9) | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
-| Orig (9) | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
+| Asm -9 | 11.8s / 51136013 b / 21.65 Mb/s | 15.4s / 54456154 b / 16.64 Mb/s | 25.4s / 114917505 b / 10.07 Mb/s |
+| C -9 | 12.3s / 51136013 b / 20.81 Mb/s | 16.1s / 54456154 b / 15.88 Mb/s | 26.6s / 114917505 b / 9.63 Mb/s |
+| Dll -9 | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
+| Orig -9 | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |

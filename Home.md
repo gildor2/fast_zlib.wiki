@@ -3,7 +3,6 @@ Test results
 
 For test results, [look here](#results).
 
-<a name="compared_versions"></a>
 ###Compared versions
 
 For comparison we used Win32 assembly-based optimized version (`Asm`), Win32 C-based version (`C`), Win32 DLL-based version (`DLL`) and Win32 C-based version built from original sources (`Orig`). "DLL based version" utilized prebuilt zlib 1.2.3 obtained from [Winimage zlib page](http://www.winimage.com/zLibDll/). These DLL files were built from zlib with official Assembly patches.
@@ -31,7 +30,7 @@ I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code pe
 
 ###Testing
 
-_Test mode_ is name of compared version, mentioned in [Compared versions](#compared_versions) paragraph. The following number is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
+_Test mode_ is name of compared version, mentioned in [Compared versions](#compared-versions) paragraph. The following number is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 
 As you may see, Asm version is just a little bit faster than C version. Optimized version performs nearly 2.5-10 times faster than original C version. Thank slower compression, than more performance improvement achieved.
 

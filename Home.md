@@ -20,7 +20,7 @@ All data sets contains 256 Mb of data.
 
 ###Win64 notes
 
-For 64-bit target, original C implementation ("Orig") is 6-10% slower than 32-bit build. The same is for "DLL" build. However optimized C version ("C") is faster on 64 bit than on 32-bit, so code gets additional performance boost just because of its 64-bitness.
+For 64-bit target, original C implementation ("Orig") is 6-10% slower than 32-bit build. The same is for "DLL" build. However optimized C version ("C") in 64 bits in faster than 32-bit assembly code, so code gets additional performance boost (compared to "C" version) just because of its 64-bitness.
 
 For 32-bit target, optimized assembly version is ~5% faster than optimized C version, so 64-bit "C" version performance is somewhere between 32-bit "Asm" and 32-bit "C".
 

@@ -45,7 +45,8 @@ Current tests are for zlib version 1.2.11.
 ### Test results for Release 2
 
 This release performs 15-35% faster than Release 1. Than slower compression, than more performance boost we'll get.
-Zlib-ng compiled for Win64 performs nearly 10-15% faster than Win32 version.
+
+Zlib-ng compiled for Win64 performs nearly 10-15% faster than zlib-ng for Win32.
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |

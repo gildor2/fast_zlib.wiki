@@ -3,13 +3,13 @@ Test results
 
 For test results, [look here](#results).
 
-###Compared versions
+### Compared versions
 
 For comparison we used Win32 assembly-based optimized version (`Asm`), Win32 C-based version (`C`), Win32 DLL-based version (`DLL`) and Win32 C-based version built from original sources (`Orig`). "DLL based version" utilized prebuilt zlib 1.2.3 obtained from [Winimage zlib page](http://www.winimage.com/zLibDll/). These DLL files were built from zlib with official Assembly patches.
 
 Tests were built using Visual Studio 2010 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
 
-###Used data sets
+### Used data sets
 
 For testing we used 3 data sets.
 1. Unreal engine 4 source code (Engine/Source)
@@ -18,17 +18,17 @@ For testing we used 3 data sets.
 
 All data sets contains 256 Mb of data.
 
-###Win64 notes
+### Win64 notes
 
 For 64-bit target, original C implementation ("Orig") is 6-10% slower than 32-bit build. The same is for "DLL" build. However optimized C version ("C") in 64 bits in faster than 32-bit assembly code, so code gets additional performance boost (compared to "C" version) just because of its 64-bitness.
 
 For 32-bit target, optimized assembly version is ~5% faster than optimized C version, so 64-bit "C" version performance is somewhere between 32-bit "Asm" and 32-bit "C".
 
-###Linux notes
+### Linux notes
 
 I've tested library on 32-bit Ubuntu, compiled with GCC 5.4.0. Optimized code performs 1-4% slower than Win32 version. Original zlib implementation performs 7-8% slower.
 
-###Testing
+### Testing
 
 _Test mode_ is name of compared version, mentioned in [Compared versions](#compared-versions) paragraph. The following number is compression level. Each table cell contains data in following format: `<elapsed time> / <compressed size> / <compression speed>`.
 
@@ -39,7 +39,8 @@ Test application was designed to exclude file access times as much as possible. 
 Current tests are for zlib version 1.2.11.
 
 <a name="results">
-###Test results for Release 2
+
+### Test results for Release 2
 
 This release performs 15-35% faster than Release 1. Than slower compression, than more performance boost we'll get.
 
@@ -50,7 +51,7 @@ This release performs 15-35% faster than Release 1. Than slower compression, tha
 | Dll -9 | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
 | Orig -9 | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
 
-###Test results for Release 1
+### Test results for Release 1
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |

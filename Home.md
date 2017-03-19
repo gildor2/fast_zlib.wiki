@@ -7,6 +7,8 @@ For test results, [look here](#results).
 
 For comparison we used Win32 assembly-based optimized version (`Asm`), Win32 C-based version (`C`), Win32 DLL-based version (`DLL`) and Win32 C-based version built from original sources (`Orig`). "DLL based version" utilized prebuilt zlib 1.2.3 obtained from [Winimage zlib page](http://www.winimage.com/zLibDll/). These DLL files were built from zlib with official Assembly patches.
 
+Also performance-oriented zlib fork, [zlib-ng](https://github.com/Dead2/zlib-ng) was tested.
+
 Tests were built using Visual Studio 2010 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
 
 ### Used data sets
@@ -16,7 +18,7 @@ For testing we used 3 data sets.
 2. Unreal engine 4 binaries (Engine/Binaries/Win64)
 3. Graphical files containing geometry and textures in tif and png formats.
 
-All data sets contains 256 Mb of data.
+All data sets contains up to 256 Mb of data (Unreal engine 4 source code is smaller, 137Mb).
 
 ### Win64 notes
 
@@ -46,10 +48,11 @@ This release performs 15-35% faster than Release 1. Than slower compression, tha
 
 | Test mode | Source code | Binaries | Geometry data |
 | --- | --- | --- | --- |
-| Asm -9 | 10.3s / 51134383 b / 24.94 Mb/s | 12.3s / 54473779 b / 20.74 Mb/s | 18.7s / 114915875 b / 13.72 Mb/s |
-| C -9 | 11.0s / 51134383 b / 23.29 Mb/s | 12.6s / 54473779 b / 20.29 Mb/s | 19.1s / 114915875 b / 13.42 Mb/s |
-| Dll -9 | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
-| Orig -9 | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
+| Asm -9 | 5.2s / 28858611 b / 26.49 Mb/s | 12.3s / 54473779 b / 20.74 Mb/s | 18.7s / 114915875 b / 13.72 Mb/s |
+| C -9 | 5.1s / 28858611 b / 27.08 Mb/s | 12.6s / 54473779 b / 20.29 Mb/s | 19.1s / 114915875 b / 13.42 Mb/s |
+| zlib-ng -9 | 9.5s / 28859066 b / 14.53 Mb/s | 45.3s / 54485028 b / 5.65 Mb/s | 128.1s / 114934697 b / 2.00 Mb/s |
+| Dll -9 | 9.6s / 28859103 b / 14.37 Mb/s | 14.37s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
+| Orig -9 | 10.7s / 28859103 b / 12.84 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
 
 ### Test results for Release 1
 

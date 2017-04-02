@@ -36,7 +36,7 @@ _Test mode_ is name of compared version, mentioned in [Compared versions](#compa
 
 As you may see, Asm version is just a little bit faster than C version. Optimized version performs nearly 2.5-10 times faster than original C version. Thank slower compression, than more performance improvement achieved.
 
-Test application was designed to exclude file access times as much as possible. File reading times are fully excluded, however file writing times are still here. However we can expect that OS will buffer these times and perform write operations asynchronously. Test application source code could be [seen here](https://github.com/gildor2/fast_zlib/blob/master/Test/test.cpp).
+Test application was designed to exclude file access times as much as possible. Both compression and decompression are performed in-memory, file reading operations are excluded. So, the table below shows "clean" compression results. Test application source code could be [found here](https://github.com/gildor2/fast_zlib/blob/master/Test/test.cpp).
 
 Current tests are for zlib version 1.2.11.
 

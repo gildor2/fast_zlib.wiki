@@ -9,7 +9,7 @@ For comparison we used Win32 assembly-based optimized version (`Asm`), Win32 C-b
 
 Also performance-oriented zlib fork, [zlib-ng](https://github.com/Dead2/zlib-ng) was tested.
 
-Tests were built using Visual Studio 2010 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
+Tests were built using Visual Studio 2013 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
 
 ### Used data sets
 
@@ -22,9 +22,9 @@ All data sets contains up to 256 Mb of data (Unreal engine 4 source code is smal
 
 ### Win64 notes
 
-For 64-bit target, original C implementation (`Orig`) is 6-10% slower than 32-bit build `Orig`. The same is for `DLL` build. However optimized C version (`C`) in 64 bits is faster than optimized 32-bit code, so code gets additional performance boost (compared to `Orig` version) just because of its 64-bitness. In other words: original code in 64 bits works slower, but optimized code in 64 bits works faster.
+For 64-bit target, original C implementation (`Orig`) is 6-10% slower than 32-bit build of `Orig`. The same is for `DLL` build. However optimized (fast_zlib) C version (`C`) in 64 bits is faster than optimized 32-bit code. In other words: original code in 64 bits works slower than original 32-bit code, but 64-bit optimized code works faster than optimized 32-bit code. Therefore, code gets additional performance boost (compared to `Orig` version) just because of its 64-bitness.
 
-For 32-bit target, optimized assembly version is ~5% faster than optimized C version, so 64-bit `C` version performance is somewhere between 32-bit `Asm` and 32-bit `C`.
+For 32-bit target, optimized assembly version is ~5% faster than optimized C version, so 64-bit `C` version performance is somewhere in between 32-bit `Asm` and 32-bit `C`. This is the reason why I didn't provide 64-bit assembly version of algorithm.
 
 ### Linux notes
 

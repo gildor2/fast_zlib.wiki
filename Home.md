@@ -40,6 +40,10 @@ Test application was designed to exclude file access times as much as possible. 
 
 Current tests are for zlib version 1.2.11.
 
+#### Update 24.06.2019
+
+I've re-tested zlib with use of Visual C++ 2019 compiler (previous tests were made with VS 2013). Optimized C code works 7-12% faster. "Original" implementation works with nearly same speed.
+
 <a name="results">
 
 ### Test results for Release 2

@@ -78,7 +78,7 @@ Source data size is 202.1 Mb. Note: win32 zlib-ng crashed when compressing with 
 | Dll | 21.8s / 67643258 b / 9.29 Mb/s | 7.3s / 69162276 b / 27.78 Mb/s | 3.7s / 77259877 b / 55.30 Mb/s |
 | Orig | 23.7s / 67643258 b / 8.51 Mb/s | 6.9s / 69162276 b / 29.23 Mb/s | 3.3s / 77259877 b / 62.10 Mb/s |
 
-_Note: used Visual Studio 2019 compiler_
+_Note: used Visual Studio 2019 compiler, `zlib-ng` and `Dll` were compiled with older compiler_
 
 ### Test results for Release 1
 

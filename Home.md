@@ -7,9 +7,9 @@ For test results, [look here](#results).
 
 For comparison we used Win32 assembly-based optimized version (`Asm`), Win32 C-based version (`C`), Win32 DLL-based version (`DLL`) and Win32 C-based version built from original sources (`Orig`). "DLL based version" utilized prebuilt zlib 1.2.3 obtained from [Winimage zlib page](http://www.winimage.com/zLibDll/). These DLL files were built from zlib with official Assembly patches.
 
-Also performance-oriented zlib fork, [zlib-ng](https://github.com/Dead2/zlib-ng) was tested.
+Also performance-oriented zlib fork, [zlib-ng](https://github.com/Dead2/zlib-ng) was tested (this is a collection of zlib optimization patches borrowed from different sources, most are very platform-specific).
 
-Tests were built using Visual Studio 2013 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
+Tests were built using Visual Studio 2019 with speed optimization. Test system is Windows 8.1 64-bit, Intel Core i7-4702MQ @ 2.2 GHz.
 
 ### Used data sets
 
@@ -46,7 +46,7 @@ I've re-tested zlib with use of Visual C++ 2019 compiler (previous tests were ma
 
 #### Low compression level setting
 
-When tested with compression level 1 (lowest one), optimized zlib generates exactly the same archive, with nearly same performance, as original zlib. It was expected because new algorithm is intended to be used with higher level settings, so it performs like original code. Zlib-ng performs differently. 32-bit Windows version simply crashes with all test data. 64-bit version doesn't crash, and works 2-3 times faster than others, however it generates archives which are ~30% larger than produced with original zlib. In a case of data which are poorly compressable, the difference is not 30%, it's smaller, but just because test data compressed with ratio 1.17 with original zlib, and 1.02 with zlib-ng (there's almost no way to compress it worse).
+When tested with compression level 1 (lowest one), optimized zlib generates exactly the same archive, with nearly same performance as original zlib. It was expected because new algorithm is intended to be used with higher level settings, so it performs like original code. Zlib-ng performs differently. 32-bit Windows version simply crashes with all test data. 64-bit version doesn't crash, and works 2-3 times faster than others, however it generates archives which are ~30% larger than produced with original zlib. In a case of data which are poorly compressable, the difference is not 30%, it's smaller, but just because test data compressed with ratio 1.17 with original zlib, and 1.02 with zlib-ng (there's almost no way to compress it worse).
 
 <a name="results">
 
@@ -64,6 +64,8 @@ Zlib-ng compiled for Win64 performs is nearly 10-15% faster than zlib-ng for Win
 | Dll -9 | 9.6s / 28859103 b / 14.37 Mb/s | 41.7s / 54485836 b / 6.14 Mb/s | 145.9s / 114942962 b / 1.75 Mb/s |
 | Orig -9 | 10.7s / 28859103 b / 12.84 Mb/s | 49.1s / 54485836 b / 5.21 Mb/s | 180.0s / 114942962 b / 1.42 Mb/s |
 
+_Note: used Visual Studio 2013 compiler_
+
 #### Silesia compression corpus tests
 
 Source data size is 202.1 Mb. Note: win32 zlib-ng crashed when compressing with level 1, so this test was performed with win64 (therefore no `Asm` test there). Take care when looking at compression speed for zlib-ng/1 - take a look at size of compressed archive.
@@ -76,6 +78,8 @@ Source data size is 202.1 Mb. Note: win32 zlib-ng crashed when compressing with 
 | Dll | 21.8s / 67643258 b / 9.29 Mb/s | 7.3s / 69162276 b / 27.78 Mb/s | 3.7s / 77259877 b / 55.30 Mb/s |
 | Orig | 23.7s / 67643258 b / 8.51 Mb/s | 6.9s / 69162276 b / 29.23 Mb/s | 3.3s / 77259877 b / 62.10 Mb/s |
 
+_Note: used Visual Studio 2019 compiler_
+
 ### Test results for Release 1
 
 | Test mode | Source code | Binaries | Geometry data |
@@ -84,3 +88,5 @@ Source data size is 202.1 Mb. Note: win32 zlib-ng crashed when compressing with 
 | C -9 | 12.3s / 51136013 b / 20.81 Mb/s | 16.1s / 54456154 b / 15.88 Mb/s | 26.6s / 114917505 b / 9.63 Mb/s |
 | Dll -9 | 22.6s / 51145811 b / 11.35 Mb/s | 42.0s / 54485836 b / 6.10 Mb/s | 150.0s / 114942962 b / 1.71 Mb/s |
 | Orig -9 | 26.3s / 51145811 b / 9.75 Mb/s | 52.6s / 54485836 b / 4.87 Mb/s | 184.4s / 114942962 b / 1.39 Mb/s |
+
+_Note: used Visual Studio 2010 compiler_

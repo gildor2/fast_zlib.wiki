@@ -44,6 +44,10 @@ Current tests are for zlib version 1.2.11.
 
 I've re-tested zlib with use of Visual C++ 2019 compiler (previous tests were made with VS 2013). Optimized C code works 7-12% faster. "Original" implementation works with nearly same speed.
 
+#### Low compression level setting
+
+When tested with compression level 1 (lowest one), optimized zlib generates exactly the same archive, with nearly same performance, as original zlib. It was expected because new algorithm is intended to be used with higher level settings, so it performs like original code. Zlib-ng performs differently. 32-bit Windows version simply crashes with all test data. 64-bit version doesn't crash, and works 2-3 times faster than others, however it generates archives which are ~30% larger than produced with original zlib. In a case of data which are poorly compressable, the difference is not 30%, it's smaller, but just because test data compressed with ratio 1.17 with original zlib, and 1.02 with zlib-ng (there's almost no way to compress it worse).
+
 <a name="results">
 
 ### Test results for Release 2

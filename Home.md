@@ -64,6 +64,18 @@ Zlib-ng compiled for Win64 performs is nearly 10-15% faster than zlib-ng for Win
 | Dll -9 | 9.6s / 28859103 b / 14.37 Mb/s | 41.7s / 54485836 b / 6.14 Mb/s | 145.9s / 114942962 b / 1.75 Mb/s |
 | Orig -9 | 10.7s / 28859103 b / 12.84 Mb/s | 49.1s / 54485836 b / 5.21 Mb/s | 180.0s / 114942962 b / 1.42 Mb/s |
 
+#### Silesia compression corpus tests
+
+Source data size is 202.1 Mb. Note: win32 zlib-ng crashed when compressing with level 1, so this test was performed with win64 (therefore no `Asm` test there). Take care when looking at compression speed for zlib-ng/1 - take a look at size of compressed archive.
+
+| Test mode | Level 9 | Level 5 | Level 1 |
+| --- | --- | --- | --- |
+| Asm | 9.7s / 67634024 b / 20.84 Mb/s | 6.9s / 68858828 b / 29.26 Mb/s | N/A |
+| C | 9.7s / 67634024 b / 20.90 Mb/s | 6.8s / 68858828 b / 29.82 Mb/s | 3.2s / 77259877 b / 63.52 Mb/s |
+| zlib-ng | 23.5s / 67641873 b / 8.61 Mb/s | 6.7s / 69102052 b / 30.06 Mb/s | 1.4s / 100862999 b / 147.43 Mb/s |
+| Dll | 21.8s / 67643258 b / 9.29 Mb/s | 7.3s / 69162276 b / 27.78 Mb/s | 3.7s / 77259877 b / 55.30 Mb/s |
+| Orig | 23.7s / 67643258 b / 8.51 Mb/s | 6.9s / 69162276 b / 29.23 Mb/s | 3.3s / 77259877 b / 62.10 Mb/s |
+
 ### Test results for Release 1
 
 | Test mode | Source code | Binaries | Geometry data |
